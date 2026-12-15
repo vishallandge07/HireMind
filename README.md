@@ -2,6 +2,6 @@
 ## Tech Stack
 
 - **Language:** Python
-- **Frontend:** React.js
+- **Frontend:** React.JS
 - **Web Framework:** Django
 - **Database:** PostgreSQL
