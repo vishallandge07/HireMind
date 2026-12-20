@@ -11,11 +11,9 @@ def dashboard(request):
         if form.is_valid():
             pdf_file = request.FILES['pdf']
             extracted_text = ""
-
             with pymupdf.open(stream=pdf_file.read(), filetype='pdf') as doc:
                 for pg in doc:
                     extracted_text += pg.get_text()
-
             resume = form.save(commit=False)
             resume.user = request.user
             resume.extracted_text = extracted_text
