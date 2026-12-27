@@ -23,8 +23,10 @@ from interview import views as InterView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.hero_section, name='hero_section'),
-    path('register/', views.register, name='register_form'),
+    # path('register/', views.register, name='register_form'),
     path('login/', views.login, name='login_form'),
     path('dashboard/', DashView.dashboard, name='dashboard'),
-    path('interview/', include("interview.urls"))
+    path('interview/', include("interview.urls")),
+
+    path('api/accounts/', include('api.urls'))
 ]

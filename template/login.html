@@ -9,7 +9,7 @@
     <title>User Login</title>
 </head>
 <body>
-    <h2 class="text-center">Become a Memeber!</h2>
+    <h2 class="text-center">Get Started!</h2>
     <form action="{% url 'login_form' %}" method="POST" style="margin: auto;" class="w-25">
         {% csrf_token %}
         {{form | crispy}}

@@ -1,12 +1,19 @@
+{% load static %}
+{% load crispy_forms_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>User Login</title>
 </head>
 <body>
-    <h1>This is dashboard</h1>
-    <p>you are logged in as {{user}}</p>
+    <h2 class="text-center">Fill Reuired SPaces!</h2>
+    <form action="{% url 'dashboard' %}" method="POST" style="margin: auto;" class="w-25" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form | crispy}}
+        <button type="submit">Submit!</button>
+    </form>
 </body>
 </html>
