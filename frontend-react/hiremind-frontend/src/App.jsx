@@ -9,7 +9,7 @@ import Footer from './hero_pg/Footer';
 import Login from './Login_pg/Login';
 import Register from './Regiter_pg/Register';
 import AuthProvider from './auth/AuthProvider';
-
+import Dashboard from './dashboard_pg/Dashboard';
 function Home() {
     return (
         <>
@@ -32,6 +32,8 @@ function App() {
                     <Route path="/login" element={<Login />} />
 
                     <Route path="/register" element={<Register />} />
+
+                    <Route path='/dashboard' element={<Dashboard/>}></Route>
                 </Routes>
             <Footer />
             </BrowserRouter>
