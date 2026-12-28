@@ -1,5 +1,6 @@
 import './assets/CSS/hero_page.css'
 import './Regiter_pg/Register.css'
+import './auth/auth.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './hero_pg/Header';
@@ -7,7 +8,7 @@ import Main from './hero_pg/Main';
 import Footer from './hero_pg/Footer';
 import Login from './Login_pg/Login';
 import Register from './Regiter_pg/Register';
-
+import AuthProvider from './auth/AuthProvider';
 
 function Home() {
     return (
@@ -22,17 +23,19 @@ function Home() {
 
 function App() {
     return (
-        <BrowserRouter>
+        <AuthProvider>
+            <BrowserRouter>
 
-            <Routes>
-                <Route path="/" element={<Home />} />
+                <Routes>
+                    <Route path="/" element={<Home />} />
 
-                <Route path="/login" element={<Login />} />
+                    <Route path="/login" element={<Login />} />
 
-                <Route path="/register" element={<Register />} />
-            </Routes>
-          <Footer />
-        </BrowserRouter>
+                    <Route path="/register" element={<Register />} />
+                </Routes>
+            <Footer />
+            </BrowserRouter>
+        </AuthProvider>
     );
 }
 

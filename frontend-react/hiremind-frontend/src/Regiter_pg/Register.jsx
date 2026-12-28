@@ -35,9 +35,9 @@ const Register = () => {
                 <div className="row justify-content-center w-100">
                     <div className="col-md-6">
 
-                        <h3 className="text-light text-center mb-4">
-                            Become a member! 👦🏻
-                        </h3>
+                        <h2 className="text-light text-center mb-4">
+                            Become a Member! 👦🏻
+                        </h2>
                         <form onSubmit={handleRegistration}>
 
                             <div className="mb-3">

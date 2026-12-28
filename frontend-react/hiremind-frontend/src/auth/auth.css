@@ -1,0 +1,11 @@
+.logout-button{
+    top: 8px;
+    position: absolute;
+    right: 130px;  
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    font-size: 15px;
+}
