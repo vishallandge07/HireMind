@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from accounts import views as UserViews
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -9,4 +9,5 @@ urlpatterns=[
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('protected-view/', UserViews.ProtectedView.as_view()),
+    path('dashboard/', include('dashboard.urls')),
 ]

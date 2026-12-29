@@ -23,8 +23,14 @@ const Register = () => {
             setErros({})
             setSuccess(true)
         }catch(error){
-            setErros(error.response.data)
-            console.error('Fill the reuirements!', error.reponse.data)
+            
+            if (error.response) {
+                console.log("Status:", error.response.status);
+                console.log("Backend errors:", error.response.data);
+            } else {
+                console.log("Error:", error.message);
+            }
+
         }finally{
             setLoading(false)
         }
