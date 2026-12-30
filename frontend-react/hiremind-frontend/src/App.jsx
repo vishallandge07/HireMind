@@ -2,6 +2,8 @@ import './assets/CSS/hero_page.css'
 import './Regiter_pg/Register.css'
 import './auth/auth.css'
 import "./dashboard_pg/dashboard.css"
+import "./Login_pg/login.css"
+import "./interview_pg/interview.css"
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './hero_pg/Header';
@@ -12,7 +14,8 @@ import Register from './Regiter_pg/Register';
 import AuthProvider from './auth/AuthProvider';
 import Dashboard from './dashboard_pg/Dashboard';
 import PrivateRoute from './PrivateRoute';
-
+import Interview from './interview_pg/Interview'
+import Evaluate from './evaluate_pg/evaluate'
 function Home() {
     return (
         <>
@@ -37,6 +40,10 @@ function App() {
                     <Route path="/register" element={<Register />} />
 
                     <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>}/>
+
+                    <Route path="/interview/:resumeId" element={<PrivateRoute><Interview /></PrivateRoute>}/>
+
+                    <Route path='/interview/:resumeId/evaluation' element={<PrivateRoute><Evaluate /></PrivateRoute>}></Route>
                 </Routes>
             <Footer />
             </BrowserRouter>

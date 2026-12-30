@@ -26,3 +26,24 @@
     color: #ff9f43!important;
     font-size: 13px;
 }
+
+.gobackhome {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+}
+
+.gobackhome button {
+    padding: 4px 8px;
+    background-color: white;
+    color: #111827;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.gobackhome:hover{
+    padding-right: 9px;
+}
+

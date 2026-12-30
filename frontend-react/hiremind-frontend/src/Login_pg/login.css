@@ -1,0 +1,19 @@
+.goback {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+}
+
+.goback button {
+    padding: 4px 8px;
+    background-color: white;
+    color: #111827;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.goback:hover{
+    padding-right: 9px;
+}

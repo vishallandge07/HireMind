@@ -10,7 +10,6 @@ const Dashboard = () => {
     const [resume, setResume] = useState(null);
     const [targetedRole, setTargetedRole] = useState("");
     const [yoe, setYoe] = useState("");
-    // const [message, setMessage] = useState("");
     const [success, setSuccess] = useState(false);
     const [loading, setLoading] = useState(false);
     
@@ -26,7 +25,7 @@ const Dashboard = () => {
                 console.error('Error in fetching data!', error)
             }
         }
-        fetchprotectedData
+        fetchprotectedData();
     }, [])
 
     const handleLogout = () => {
@@ -45,11 +44,16 @@ const Dashboard = () => {
         formData.append('yoe',yoe)
 
         try{
-            const reponse = await axiosInstance.post("dashboard/upload-resume/", formData)
-            console.log('response data', reponse.data)
+            const uploadResponse = await axiosInstance.post("dashboard/upload-resume/", formData)
+            console.log('response data', uploadResponse.data)
             console.log('Successful!')
+            
+            const resumeId = uploadResponse.data.id
+            
+            const queResponse = await axiosInstance.post('dashboard/generate-que/questions/', {resume_id:resumeId})
+            console.log('response', queResponse.data)
             setSuccess(true)
-            navigate('/')
+            navigate(`/interview/${resumeId}`)
         }catch(error){
 
             console.error('Fill the requirements!', error.response.data)

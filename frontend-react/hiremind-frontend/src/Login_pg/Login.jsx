@@ -2,7 +2,7 @@ import React, {useContext, useState} from "react"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import axios from "axios";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../auth/AuthProvider";
 
 
@@ -32,6 +32,9 @@ const Login = () => {
         setLoading(false)
     }
   }
+  const handleback = () => {
+    navigate('/')
+  }
   
   return (
       <>
@@ -60,6 +63,9 @@ const Login = () => {
                               <button type="submit" className="btn register-button">Login!</button>
                               
                           )}
+                          <div className="goback">
+                            <button type="button" onClick={handleback}>Go Back!</button>
+                          </div>
 
                       </form>
                   </div>

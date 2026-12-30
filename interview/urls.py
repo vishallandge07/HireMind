@@ -1,12 +1,7 @@
-from django.urls import path
-from interview import views
-
-app_name = 'interview'
-
-
+from django.urls import path, include
+from .views import InterviewQuestionsView
 urlpatterns = [
-    path('generate/<int:resume_id>/', views.generate_interview, name='generate_interview'),
-    path('<int:resume_id>/', views.interview_page, name='interview_page'),
-    path('<int:resume_id>/submit/', views.submit_ans, name='submit_ans'),
-    path('<int:resume_id>/results/', views.result_page, name='result_page')
+    path('questions/', InterviewQuestionsView.as_view(), name='generate_questions'),
+    path('questions/<int:resume_id>/', InterviewQuestionsView.as_view(), name='get_questions')
+    # path('questions/<int:resume_id>/evaluation', )
 ]

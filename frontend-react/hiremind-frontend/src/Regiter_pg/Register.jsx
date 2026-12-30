@@ -2,8 +2,12 @@ import React, {useState} from "react";
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+
+    const navigate = useNavigate()
+
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -17,8 +21,8 @@ const Register = () => {
         const userData = { username, email, password}
 
         try{
-            const reponse = await axios.post('http://127.0.0.1:8000/api/accounts/register/', userData)
-            console.log('response data', reponse.data)
+            const response = await axios.post('http://127.0.0.1:8000/api/accounts/register/', userData)
+            console.log('response data', response.data)
             console.log('Successful!')
             setErros({})
             setSuccess(true)
@@ -35,6 +39,13 @@ const Register = () => {
             setLoading(false)
         }
     }
+
+    const handlehome = () => {
+        navigate('/')
+    }
+
+
+
     return (
         <>
             <div className="container register-container">
@@ -70,7 +81,12 @@ const Register = () => {
                                 
                             )}
 
+                            <div className="gobackhome">
+                                <button type="button" onClick={handlehome}>Go Back!</button>
+                            </div>
+                            
                         </form>
+
                     </div>
                 </div>
             </div>
