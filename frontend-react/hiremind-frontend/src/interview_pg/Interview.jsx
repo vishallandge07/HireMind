@@ -2,6 +2,8 @@ import React, {useContext, useState ,useEffect} from "react";
 import { useNavigate , useParams} from "react-router-dom";
 // import { AuthContext } from "../auth/AuthProvider";
 import axiosInstance from "../AxiosInstance";
+import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 
 const Interview = () => {
@@ -10,7 +12,7 @@ const Interview = () => {
     const [questions, setQuestion] = useState([]);
     const [answers, setAnswers] = useState({})
     const [loading, setLoading] = useState(true);
-    
+    const [evaluate, setEvaluating] = useState(false)
     
     // const {setisLoggedIn} = useContext(AuthContext);
 
@@ -44,17 +46,37 @@ const Interview = () => {
         }
     },[resumeId])
     
+    if(loading){
+       return <h2>Questions are Loading...</h2>
+    }
+
     const answerHandle = ((question_id, answer) => {
         setAnswers(a => ({...a, [question_id]:answer}))
     })
 
-    const handleEvaluation = () => {
-        navigate(`/interview/${resumeId}/evaluation`)
+    const handleEvaluation = async() => {
+        setEvaluating(true)
+        try{
+            const req_data = {
+                resume_id : resumeId,
+                answers : questions.map((q) => ({
+                    question_id : q.id,
+                    answer : answers[q.id] || "" 
+                }))
+            }
+            const response = await axiosInstance.post(`/dashboard/generate-que/evaluate/${resumeId}/`, req_data)
+            console.log(response.data)
+            navigate(`/dashboard/interview/${resumeId}/evaluation`)
+        }catch(error){
+            console.log(error.response?.data || error.message)
+
+        }finally{
+            setEvaluating(false)
+
+        }
     }
 
-    if(loading){
-        <h2>Questions are Loading...</h2>
-    }
+    
     return (
         <div className="container mb-4 ">
 
@@ -71,8 +93,12 @@ const Interview = () => {
                     value={answers[question.id] || ""} rows={4} onChange={(e)=>answerHandle(question.id, e.target.value)}></textarea>
                 </div>
             ))}
-            
-            <button className="evaluate-btn" type="button" onClick={handleEvaluation}>Evaluate!</button>
+            {evaluate ? (
+                <button type="submit"><FontAwesomeIcon icon={faSpinner} spin />Please Wait!</button>
+            ):(
+                <button type="submit" className="evaluate-btn" onClick={handleEvaluation}>Evaluate</button>
+            )}
+            {/* <button className="evaluate-btn" type="button" onClick={handleEvaluation}>Evaluate!</button> */}
             
         </div>
     );

@@ -2,6 +2,8 @@ import React, {useContext, useState ,useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../auth/AuthProvider";
 import axiosInstance from "../AxiosInstance";
+import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 
 const Dashboard = () => {
@@ -37,7 +39,9 @@ const Dashboard = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true)
 
+        
         const formData = new FormData();
         formData.append('resume', resume);
         formData.append('targeted_role', targetedRole);
@@ -52,6 +56,7 @@ const Dashboard = () => {
             
             const queResponse = await axiosInstance.post('dashboard/generate-que/questions/', {resume_id:resumeId})
             console.log('response', queResponse.data)
+            console.log('Questions Generated')
             setSuccess(true)
             navigate(`/interview/${resumeId}`)
         }catch(error){
